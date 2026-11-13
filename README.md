@@ -48,7 +48,7 @@ they fail with `org_required`.
 | `mountable fs list` | filesystems |
 | `mountable fs create NAME [--spending-cap-cents N] [--mutations-per-minute N] [--byte-quota BYTES] [--entry-quota N]` | create a filesystem, with the limits given; prints its ID |
 | `mountable fs get FS_ID` | a filesystem and its limits |
-| `mountable fs update FS_ID [--spending-cap-cents N\|none] [--mutations-per-minute N\|none] [--byte-quota BYTES] [--entry-quota N]` | change only the limits given (at least one); `none` removes the spending cap or restores the default mutation rate |
+| `mountable fs update FS_ID [--spending-cap-cents N\|none] [--mutations-per-minute N\|none] [--byte-quota BYTES] [--entry-quota N]` | change only the limits given (at least one); `none` removes the spending cap or the mutation rate |
 | `mountable fs usage FS_ID` | stored bytes and files against quotas, 30-day traffic |
 | `mountable fs delete FS_ID` | delete a filesystem at once, with all its files, sessions and S3 keys |
 | `mountable api-keys create NAME [--expires-in-days N] [--filesystem FS_ID [--ro]]` | an API key, limited to one filesystem with `--filesystem`; prints its secret |
@@ -84,7 +84,8 @@ created it. An S3 key works at `https://s3.mountable.io/FS_ID/`
 (path-style).
 
 The API checks the limits' ranges: `--spending-cap-cents` 0 to 1,000,000,000
-(cents a month), `--mutations-per-minute` 1 to 1,000, `--byte-quota` 1 byte
+(cents a month), `--mutations-per-minute` 1 to 2,147,483,647 (no rate by
+default), `--byte-quota` 1 byte
 to 100 GiB, `--entry-quota` 1 to 1,000,000; the quotas cannot be removed.
 `fs create` and `fs update` refuse an API key limited to one filesystem
 (`key_limited_to_filesystem`) and need the key's creator to be an owner or
