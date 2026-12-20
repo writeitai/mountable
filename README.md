@@ -1,5 +1,7 @@
 # mountable.io CLI
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-writeitai-mountable-f0d2968d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-writeitai-mountable-f0d2968d)
+
 `mountable` mounts a [mountable.io](https://mountable.io) filesystem, a shared
 POSIX filesystem for agents and teams, on any Linux machine or agent sandbox
 and on a Mac (macOS 26, Apple Silicon), and manages filesystems, mount
